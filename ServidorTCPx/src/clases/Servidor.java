@@ -12,7 +12,6 @@ import java.util.Date;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class Servidor {
-    // Diccionario para almacenar el estado actual del empleado en la jornada.
     // 0: Pendiente Ingreso, 1: Pendiente Salida Almuerzo, 2: Pendiente Entrada Almuerzo, 3: Pendiente Salida, 4: Jornada Completa
     private static ConcurrentHashMap<String, Integer> estadoEmpleados = new ConcurrentHashMap<>();
 
@@ -44,7 +43,6 @@ public class Servidor {
             String resultado = procesarTimbre(nombre, tipoTimbre);
             System.out.println("Petición procesada para: " + nombre);
 
-            // Enviar respuesta al cliente
             dos.writeUTF(resultado);
             cliente.close();
         }
@@ -66,7 +64,6 @@ public class Servidor {
             return "Validación fallida: El siguiente registro esperado es [" + esperado + "].";
         }
 
-        // Registrar con éxito y avanzar al siguiente estado
         estadoEmpleados.put(nombre, estadoActual + 1);
         return "Éxito: " + tipoTimbre + " registrado a las " + getFecha();
     }
